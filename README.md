@@ -36,7 +36,7 @@ To remove the kit and restore your previous files:
 | `global/RULES.md` | `~/.claude/CLAUDE.md` | Claude Code, in every project |
 | `global/RULES.md` | `~/.codex/AGENTS.md` | Codex, in every project |
 | `global/claude/agents/*` | `~/.claude/agents/` | Claude Code subagents |
-| `global/claude/skills/*` | `~/.claude/skills/` | Claude Code skills (pipelines) |
+| `global/claude/skills/*` | `~/.claude/skills/` | Claude Code skills (pipelines and `/bootstrap`) |
 | `global/codex/agents/*` | `~/.codex/agents/` | Codex custom agents |
 | `global/claude/hooks/` | `~/.claude/hooks/agentic-workflow` | Hook scripts |
 | `global/claude/settings.json` | merged into `~/.claude/settings.json` | Hooks and permission rules |
@@ -51,7 +51,8 @@ Agents and skills are linked one at a time, so ones you add yourself are left al
 install.sh            links the kit into ~/.claude and ~/.codex
 global/RULES.md       working rules shared by Claude Code and Codex
 global/claude/agents/ Claude Code subagents, one per role
-global/claude/skills/ Claude Code skills: /review, /bugfix, /feature, /milestone
+global/claude/skills/ Claude Code skills: /review, /bugfix, /feature, /milestone, /bootstrap
+  bootstrap/templates/  the project layer /bootstrap writes into each repo
 global/codex/agents/  Codex custom agents (reviewer, auditor)
 global/claude/hooks/  guardrail hooks (Python, standard library only)
 global/claude/settings.json  hook wiring and permission rules merged into yours
@@ -94,6 +95,30 @@ Run these as slash commands in Claude Code. Each one is sized to the task.
 If Codex is unavailable it falls back to the Claude reviewer and records that the cross-tool
 merge gate was not met. Review notes go to `.agentic/reviews/`, which projects should gitignore.
 
+## Starting or adopting a project
+
+In any repo, new or existing, open Claude Code and run `/bootstrap`. It:
+
+1. Reads what is already there and never overwrites a file; existing ones are merged or skipped.
+2. Asks you, in one message, for the project's purpose, users, goals, non-goals, constraints,
+   definition of done, stack, autonomy level, and whether to add CI.
+3. Writes the project layer on an `m0-bootstrap` branch and opens a PR for you to merge:
+
+| File | Purpose |
+| --- | --- |
+| `AGENTS.md` | Rules for every agent: docs to read, autonomy level, commands, conventions, boundaries |
+| `CLAUDE.md` | Imports `AGENTS.md`, plus Claude-only notes |
+| `docs/PROJECT.md` | Goals, users, non-goals, constraints, definition of done |
+| `docs/ARCHITECTURE.md` | Stack, layout, external boundaries, durable decisions |
+| `docs/current-milestone.md` | What is built now and the active milestone's slices |
+| `docs/decisions-log.md` | Dated decisions and who made them |
+| `scripts/check.sh` | Every check (Ruff, Pyright, pytest, ESLint, tsc, Vitest); run by the Stop hook and CI |
+| `.github/pull_request_template.md` | Requirement, invariants, verification, review, merge gates, AI use, human checks |
+| `.github/workflows/ci.yml` | Optional; free, runs `scripts/check.sh` |
+| `.gitignore`, `.env.example` | Keep secrets and `.agentic/` out of git |
+
+Scaffolding the app itself is the next slice, done with `/feature` after that PR merges.
+
 ## Guardrails
 
 Hooks are deterministic: unlike instructions, they run every time. They need `python3`.
@@ -116,6 +141,7 @@ Codex has no hooks; it relies on its sandbox and the same rules in `AGENTS.md`.
 python3 tests/agents_test.py   # Python 3.11+
 python3 tests/skills_test.py
 python3 tests/hooks_test.py
+python3 tests/templates_test.py
 ```
 
 The install test runs against a throwaway copy of the kit and a fake home folder, so it never
