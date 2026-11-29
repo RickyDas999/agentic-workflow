@@ -84,8 +84,13 @@ Existing projects with their own docs (like a `docs/HANDOFF.md`): link them from
 2. Commit in small units with `chore:` or `docs:` prefixes, for example: agent instructions;
    project docs; check script and CI; gitignore and env example.
 3. Push `m0-bootstrap` and open a PR using the new PR template. List every skipped or merged
-   file and every `TODO:` left for Ricky. Stop; Ricky merges this one, whatever the autonomy level,
-   because it changes `AGENTS.md` and CI.
+   file and every `TODO:` left for Ricky.
+4. Follow the autonomy level Ricky chose in the interview:
+   - `developer-commits` or `agent-commits`: stop. Ricky merges.
+   - `agent-merges`: run `/review` on the branch, then merge once the merge gates in the global
+     rules pass. Gate 5 is waived for this PR only, because its `AGENTS.md` and CI changes are the
+     setup Ricky asked for in the interview. Any gate that fails or is unclear leaves the PR for
+     Ricky.
 
 ## Not part of /bootstrap
 
