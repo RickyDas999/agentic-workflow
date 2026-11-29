@@ -1,0 +1,21 @@
+name: CI
+
+# Free, deterministic checks only. Nothing here calls a paid model API.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        run: shellcheck install.sh tests/*.sh
+      - name: Install script tests
+        run: ./tests/install_test.sh
