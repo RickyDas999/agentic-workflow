@@ -22,3 +22,8 @@ Running record of decisions for this kit. Newest last.
 | 2026-11-28 | M3: `/review` hands the diff to Codex with one `codex exec --sandbox read-only` call per review. This is a single review step inside a skill, not a headless orchestrator. | Claude; confirmed by Ricky |
 | 2026-11-28 | M3: Handoff notes (reviews, audits) go to `.agentic/` in each project, gitignored; results that matter are copied into the PR description. | Claude; confirmed by Ricky |
 | 2026-11-28 | M3: Review loops stop after two rounds, and fix loops after two attempts on the same error, then hand off to Ricky. | Claude; confirmed by Ricky |
+| 2026-11-28 | M4: Hooks are Python using only the standard library, since Ricky works in Python and macOS ships `python3`; no `jq` or other installs. | Claude; confirmed by Ricky |
+| 2026-11-28 | M4: New dependencies trigger a permission prompt (Ricky approves or declines in the session) rather than a hard block; force pushes and pushes to `main` are hard blocks. | Claude; confirmed by Ricky |
+| 2026-11-28 | M4: Hooks fail open: a hook that gets unexpected input lets the call through, so a broken guardrail never stops work. | Claude; confirmed by Ricky |
+| 2026-11-28 | M4: The Stop hook is opt-in per project through `scripts/check.sh` (added by the project starter in M5), runs only when files changed, and never blocks twice in a row. | Claude; confirmed by Ricky |
+| 2026-11-28 | M4: No Codex config changes. Codex has no hooks; it keeps its own sandbox and approval settings and follows `AGENTS.md`. | Claude; confirmed by Ricky |

@@ -23,3 +23,5 @@ jobs:
         run: python3 tests/agents_test.py
       - name: Skill checks
         run: python3 tests/skills_test.py
+      - name: Hook tests
+        run: python3 tests/hooks_test.py

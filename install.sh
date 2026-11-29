@@ -7,6 +7,7 @@
 #   ./install.sh --uninstall  remove the kit's links and restore the latest backups
 #
 # Links point back into this repo, so `git pull` here updates every project at once.
+# The kit's hooks and permission rules are merged into ~/.claude/settings.json, never over it.
 # CLAUDE_CONFIG_DIR and CODEX_HOME override the default target folders.
 
 set -euo pipefail
@@ -37,6 +38,22 @@ planned_links() {
   link_entries "$KIT_DIR/global/claude/agents" "$CLAUDE_HOME/agents"
   link_entries "$KIT_DIR/global/claude/skills" "$CLAUDE_HOME/skills"
   link_entries "$KIT_DIR/global/codex/agents" "$CODEX_HOME/agents"
+
+  # Hook scripts are linked as one folder; settings.json refers to them by this path.
+  printf '%s\t%s\n' "$KIT_DIR/global/claude/hooks" "$CLAUDE_HOME/hooks/agentic-workflow"
+}
+
+# Add the kit's hooks and permission rules to settings.json, or take them back out.
+# Your own settings are kept; see scripts/settings_merge.py.
+merge_settings() {
+  local action="$1" flags=()
+  [ "$MODE" = "dry-run" ] && flags=(--dry-run)
+  if ! command -v python3 > /dev/null 2>&1; then
+    echo "skip     $CLAUDE_HOME/settings.json (python3 not found; hooks not enabled)"
+    return
+  fi
+  python3 "$KIT_DIR/scripts/settings_merge.py" "$action" \
+    "$KIT_DIR/global/claude/settings.json" "$CLAUDE_HOME/settings.json" "${flags[@]+"${flags[@]}"}"
 }
 
 # Print one planned link per entry in a kit folder; print nothing if the folder doesn't exist.
@@ -97,3 +114,9 @@ while IFS=$'\t' read -r src dest; do
     install_link "$src" "$dest"
   fi
 done < <(planned_links)
+
+if [ "$MODE" = "uninstall" ]; then
+  merge_settings remove
+else
+  merge_settings add
+fi
