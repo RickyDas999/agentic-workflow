@@ -1,0 +1,63 @@
+# {{PROJECT_NAME}}: agent instructions
+
+{{PURPOSE}}
+
+These rules are for every agent (Claude Code, Codex, and their subagents). They add to the global
+rules from agentic-workflow and win where they differ. Keep this file under about 150 lines; add a
+rule only when an agent repeats a mistake.
+
+## Read first
+
+| Document | Contains |
+| --- | --- |
+| `docs/PROJECT.md` | Goals, users, non-goals, constraints, definition of done |
+| `docs/ARCHITECTURE.md` | Stack, layout, external boundaries, durable decisions |
+| `docs/current-milestone.md` | What is built now, the active milestone, and its slices |
+| `docs/decisions-log.md` | Dated decisions and who made them |
+
+If these disagree with each other or with the code, say so instead of guessing.
+
+## Autonomy level
+
+**{{AUTONOMY}}** (one of `developer-commits`, `agent-commits`, `agent-merges`; see the global
+rules for what each allows and for the merge gates).
+
+## Commands
+
+Run everything from the repository root unless noted.
+
+- All checks (lint, format, types, tests): `scripts/check.sh`
+- Backend (`{{BACKEND_DIR}}/`): install `uv sync`; run `uv run fastapi dev`; test
+  `uv run pytest`; lint `uv run ruff check . && uv run ruff format --check .`; types
+  `uv run pyright`
+- Frontend (`{{FRONTEND_DIR}}/`): install `npm install`; run `npm run dev`; test
+  `npx vitest run`; lint `npm run lint`; types `npx tsc -b`; build `npm run build`
+- Dependency audit: `uvx pip-audit` (backend), `npm audit --omit=dev` (frontend)
+
+Adjust these to the project's real commands; agents follow what is written here.
+
+## Layout
+
+```
+{{BACKEND_DIR}}/     Python backend
+{{FRONTEND_DIR}}/    React + TypeScript frontend
+docs/                project docs (above)
+scripts/check.sh     every check, used by agents and CI
+```
+
+## Conventions
+
+- Python: PEP 8 via Ruff, type hints on public functions, docstrings on every function and class.
+- TypeScript: strict mode, function components, no `any` without a comment saying why.
+- Tests live next to the code they test (`tests/` for the backend, `*.test.tsx` for the frontend).
+- Commit messages use conventional prefixes (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`,
+  `chore:`).
+
+## Boundaries
+
+Never edit these without Ricky's explicit approval:
+
+- `.env` and any secret (use `.env.example` for structure)
+- lockfiles by hand (`uv.lock`, `package-lock.json`); change them only through the package manager
+- database migrations that have already been applied
+- `AGENTS.md`, `CLAUDE.md`, CI workflows, and `scripts/check.sh`
