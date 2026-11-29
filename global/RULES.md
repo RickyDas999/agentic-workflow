@@ -51,7 +51,8 @@ All must hold on the PR's latest commit, and the PR description records each res
    from the other tool (Codex reviews Claude's work, and the reverse).
 4. The auditor returned `Status: PASS`.
 5. The PR adds no dependency, migration, auth or secret handling, or change to `AGENTS.md`,
-   CI, or agent rules. Those always wait for Ricky.
+   CI, or agent rules. Those always wait for Ricky. The one exception is the `/bootstrap` PR in a
+   project where Ricky chose agent-merges during the `/bootstrap` interview.
 6. The PR stays inside its approved milestone.
 
 ## Testing

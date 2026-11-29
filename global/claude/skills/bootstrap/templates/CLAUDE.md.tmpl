@@ -1,0 +1,11 @@
+# {{PROJECT_NAME}}
+
+@AGENTS.md
+
+## Claude Code notes
+
+- The shared rules for every agent are in `AGENTS.md` (imported above). Put new rules there, not
+  here, so Codex follows them too.
+- Use the pipelines from agentic-workflow: `/bugfix`, `/feature`, `/milestone`, `/review`.
+- `scripts/check.sh` runs before you finish (Stop hook). If it fails, fix the cause or explain
+  why you can't.
