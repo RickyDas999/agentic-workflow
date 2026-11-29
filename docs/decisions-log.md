@@ -12,7 +12,8 @@ Running record of decisions for this kit. Newest last.
 | 2026-11-28 | `AGENTS.md` holds a project's shared rules for every agent, because Codex loads it for every task. FridgeFit used it as the reviewer contract; that contract moves into the reviewer role (M2). | Claude (to confirm) |
 | 2026-11-28 | The global working rules live in one file, `global/RULES.md`, linked to both `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. | Claude (to confirm) |
 | 2026-11-28 | GitHub Actions are allowed. The kit's CI runs shellcheck and the install test on every PR; no paid API calls in CI. | Ricky (Actions allowed); Claude (what CI runs) |
-| 2026-11-28 | M2: Codex gets only the reviewer and auditor roles. When Claude's quota runs out, Codex's default agent implements under the same `AGENTS.md` rules, so no Codex implementer is needed. | Claude (to confirm) |
-| 2026-11-28 | M2: Role models: Haiku for the researcher, Sonnet for planner, test writer, reviewer, and auditor, and the main session's model for the implementer, to save quota. Codex agents use the session's model at medium reasoning effort. | Claude (to confirm) |
-| 2026-11-28 | M2: The orchestrator has no agent file; it is the main session, and its instructions are the pipeline skills (M3). | Claude (to confirm) |
-| 2026-11-28 | M2: Shared role text is duplicated between Claude and Codex files rather than generated, and a test keeps them identical. No build step. | Claude (to confirm) |
+| 2026-11-28 | M2: Codex gets only the reviewer and auditor roles. When Claude's quota runs out, Codex's default agent implements under the same `AGENTS.md` rules, so no Codex implementer is needed. | Claude; confirmed by Ricky |
+| 2026-11-28 | M2: Role models: Haiku for the researcher, Sonnet for planner, test writer, reviewer, and auditor, and the main session's model for the implementer, to save quota. Codex agents use the session's model at medium reasoning effort. | Claude; confirmed by Ricky |
+| 2026-11-28 | M2: The orchestrator has no agent file; it is the main session, and its instructions are the pipeline skills (M3). | Claude; confirmed by Ricky |
+| 2026-11-28 | M2: Shared role text is duplicated between Claude and Codex files rather than generated, and a test keeps them identical. No build step. | Claude; confirmed by Ricky |
+| 2026-11-28 | Model per role is provisional: the M6 pilot tests each role on smaller models to find the cheapest one that does the job. | Ricky |
