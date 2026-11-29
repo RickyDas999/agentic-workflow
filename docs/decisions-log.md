@@ -24,6 +24,6 @@ Running record of decisions for this kit. Newest last.
 | 2026-11-28 | M3: Review loops stop after two rounds, and fix loops after two attempts on the same error, then hand off to Ricky. | Claude; confirmed by Ricky |
 | 2026-11-28 | M4: Hooks are Python using only the standard library, since Ricky works in Python and macOS ships `python3`; no `jq` or other installs. | Claude (to confirm) |
 | 2026-11-28 | M4: New dependencies trigger a permission prompt (Ricky approves or declines in the session) rather than a hard block; force pushes and pushes to `main` are hard blocks. | Claude (to confirm) |
-| 2026-11-28 | M4: Hooks fail open: a hook that gets unexpected input lets the call through, so a broken guardrail never stops work. Secret and push blocks are the exception only for input they recognize. | Claude (to confirm) |
+| 2026-11-28 | M4: Hooks fail open: a hook that gets unexpected input lets the call through, so a broken guardrail never stops work. | Claude (to confirm) |
 | 2026-11-28 | M4: The Stop hook is opt-in per project through `scripts/check.sh` (added by the project starter in M5), runs only when files changed, and never blocks twice in a row. | Claude (to confirm) |
 | 2026-11-28 | M4: No Codex config changes. Codex has no hooks; it keeps its own sandbox and approval settings and follows `AGENTS.md`. | Claude (to confirm) |
