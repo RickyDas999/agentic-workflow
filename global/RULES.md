@@ -36,6 +36,10 @@ small refactors don't need to be escalated.
     below passes. If any gate fails or is unclear, leave the PR for Ricky.
 - Never push to `main`, never force-push, never bypass branch protection. Merge only under
   agent-merges.
+- One milestone = one branch = one PR. Branch name `m<N>-<short-name>` unless the project says
+  otherwise.
+- One commit per unit of work, with a conventional prefix: `feat:`, `fix:`, `test:`, `docs:`,
+  `refactor:`, `chore:`. The message says what changed and why.
 
 ### Merge gates (agent-merges only)
 
@@ -49,10 +53,6 @@ All must hold on the PR's latest commit, and the PR description records each res
 5. The PR adds no dependency, migration, auth or secret handling, or change to `AGENTS.md`,
    CI, or agent rules. Those always wait for Ricky.
 6. The PR stays inside its approved milestone.
-- One milestone = one branch = one PR. Branch name `m<N>-<short-name>` unless the project says
-  otherwise.
-- One commit per unit of work, with a conventional prefix: `feat:`, `fix:`, `test:`, `docs:`,
-  `refactor:`, `chore:`. The message says what changed and why.
 
 ## Testing
 
