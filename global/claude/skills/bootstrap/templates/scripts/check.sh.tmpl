@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Run every check this project has: lint, format, types, and tests.
+# Agents run it before they finish (Stop hook), CI runs it on every PR, and so can you.
+# A part that doesn't exist yet (no backend or frontend folder) is skipped.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+BACKEND_DIR="{{BACKEND_DIR}}"
+FRONTEND_DIR="{{FRONTEND_DIR}}"
+
+if [ -f "$BACKEND_DIR/pyproject.toml" ]; then
+  echo "== backend ($BACKEND_DIR)"
+  (
+    cd "$BACKEND_DIR"
+    uv run ruff check .
+    uv run ruff format --check .
+    uv run pyright
+    uv run pytest -q
+  )
+else
+  echo "== backend: no $BACKEND_DIR/pyproject.toml yet, skipped"
+fi
+
+if [ -f "$FRONTEND_DIR/package.json" ]; then
+  echo "== frontend ($FRONTEND_DIR)"
+  (
+    cd "$FRONTEND_DIR"
+    npm run --silent lint
+    npx tsc -b
+    npx vitest run --passWithNoTests
+  )
+else
+  echo "== frontend: no $FRONTEND_DIR/package.json yet, skipped"
+fi
+
+echo "All checks passed"
