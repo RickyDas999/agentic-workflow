@@ -16,7 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Shellcheck
-        run: shellcheck install.sh tests/*.sh
+        run: |
+          shellcheck install.sh tests/*.sh
+          sed 's/{{[A-Z_]*}}/x/g' global/claude/skills/bootstrap/templates/scripts/check.sh.tmpl \
+            | shellcheck -s bash -
       - name: Install script tests
         run: ./tests/install_test.sh
       - name: Agent file checks
@@ -25,3 +28,5 @@ jobs:
         run: python3 tests/skills_test.py
       - name: Hook tests
         run: python3 tests/hooks_test.py
+      - name: Template checks
+        run: python3 tests/templates_test.py
