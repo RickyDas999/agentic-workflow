@@ -19,3 +19,6 @@ Running record of decisions for this kit. Newest last.
 | 2026-11-28 | Model per role is provisional: the M6 pilot tests each role on smaller models to find the cheapest one that does the job. | Ricky |
 | 2026-11-28 | Autonomy levels per project (`developer-commits`, `agent-commits`) confirmed, plus a third, `agent-merges`: agents may merge their own PRs once they are fully reviewed, tested across agents, and free of security findings. | Ricky |
 | 2026-11-28 | `agent-merges` gates: CI green, clean test-writer edge pass, cross-tool reviewer PASS, auditor PASS, no dependency/migration/auth/rules changes, inside the milestone. Default level when unset is `agent-commits`. | Claude; confirmed by Ricky (for now) |
+| 2026-11-28 | M3: `/review` hands the diff to Codex with one `codex exec --sandbox read-only` call per review. This is a single review step inside a skill, not a headless orchestrator. | Claude (to confirm) |
+| 2026-11-28 | M3: Handoff notes (reviews, audits) go to `.agentic/` in each project, gitignored; results that matter are copied into the PR description. | Claude (to confirm) |
+| 2026-11-28 | M3: Review loops stop after two rounds, and fix loops after two attempts on the same error, then hand off to Ricky. | Claude (to confirm) |
