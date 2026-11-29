@@ -27,7 +27,7 @@ Running record of decisions for this kit. Newest last.
 | 2026-11-28 | M4: Hooks fail open: a hook that gets unexpected input lets the call through, so a broken guardrail never stops work. | Claude; confirmed by Ricky |
 | 2026-11-28 | M4: The Stop hook is opt-in per project through `scripts/check.sh` (added by the project starter in M5), runs only when files changed, and never blocks twice in a row. | Claude; confirmed by Ricky |
 | 2026-11-28 | M4: No Codex config changes. Codex has no hooks; it keeps its own sandbox and approval settings and follows `AGENTS.md`. | Claude; confirmed by Ricky |
-| 2026-11-29 | M5: Project templates live inside the `/bootstrap` skill and end in `.tmpl`, so agents working in the kit never load them as real instructions. | Claude (to confirm) |
-| 2026-11-29 | M5: `/bootstrap` never overwrites a file; existing ones are merged (with Ricky's OK) or skipped. Its PR always waits for Ricky, whatever the autonomy level, because it changes `AGENTS.md` and CI. | Claude (to confirm) |
-| 2026-11-29 | M5: `/bootstrap` writes only the project layer. Scaffolding the app (`uv init`, Vite) is the next M0 slice through `/feature`, so new dependencies go through the approval hook. | Claude (to confirm) |
-| 2026-11-29 | M5: One `scripts/check.sh` per project is the single list of checks, used by the Stop hook, CI, and Ricky alike. | Claude (to confirm) |
+| 2026-11-29 | M5: Project templates live inside the `/bootstrap` skill and end in `.tmpl`, so agents working in the kit never load them as real instructions. | Claude; confirmed by Ricky |
+| 2026-11-29 | M5: `/bootstrap` never overwrites a file; existing ones are merged (with Ricky's OK) or skipped. Its PR follows the autonomy level Ricky picks in the interview: under `agent-merges` the agent may merge it once the merge gates pass (gate 5 is waived for this PR only); otherwise Ricky merges. | Claude; confirmed by Ricky with the agent-merges override |
+| 2026-11-29 | M5: `/bootstrap` writes only the project layer. Scaffolding the app (`uv init`, Vite) is the next M0 slice through `/feature`, so new dependencies go through the approval hook. | Claude; confirmed by Ricky |
+| 2026-11-29 | M5: One `scripts/check.sh` per project is the single list of checks, used by the Stop hook, CI, and Ricky alike. | Claude; confirmed by Ricky |

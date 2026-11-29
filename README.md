@@ -102,7 +102,8 @@ In any repo, new or existing, open Claude Code and run `/bootstrap`. It:
 1. Reads what is already there and never overwrites a file; existing ones are merged or skipped.
 2. Asks you, in one message, for the project's purpose, users, goals, non-goals, constraints,
    definition of done, stack, autonomy level, and whether to add CI.
-3. Writes the project layer on an `m0-bootstrap` branch and opens a PR for you to merge:
+3. Writes the project layer on an `m0-bootstrap` branch and opens a PR. You merge it, unless you
+   chose `agent-merges`, in which case the agent may merge it once the merge gates pass:
 
 | File | Purpose |
 | --- | --- |
