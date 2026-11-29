@@ -38,8 +38,12 @@ To remove the kit and restore your previous files:
 | `global/claude/agents/*` | `~/.claude/agents/` | Claude Code subagents |
 | `global/claude/skills/*` | `~/.claude/skills/` | Claude Code skills (pipelines) |
 | `global/codex/agents/*` | `~/.codex/agents/` | Codex custom agents |
+| `global/claude/hooks/` | `~/.claude/hooks/agentic-workflow` | Hook scripts |
+| `global/claude/settings.json` | merged into `~/.claude/settings.json` | Hooks and permission rules |
 
-Agents and skills are linked one at a time, so ones you add yourself are left alone.
+Agents and skills are linked one at a time, so ones you add yourself are left alone. Settings are
+*merged*, not linked: the kit adds only its own hook entries and permission rules to your
+`settings.json` (after backing it up), and `--uninstall` removes exactly those.
 
 ## Layout
 
@@ -49,10 +53,13 @@ global/RULES.md       working rules shared by Claude Code and Codex
 global/claude/agents/ Claude Code subagents, one per role
 global/claude/skills/ Claude Code skills: /review, /bugfix, /feature, /milestone
 global/codex/agents/  Codex custom agents (reviewer, auditor)
+global/claude/hooks/  guardrail hooks (Python, standard library only)
+global/claude/settings.json  hook wiring and permission rules merged into yours
+scripts/              settings merge script
 docs/PLAN.md          goals, design, rules of engagement, milestones
 docs/decisions-log.md dated decisions and who made them
-tests/                tests for the install script and agent files
-.github/workflows/    CI: shellcheck, install test, agent checks
+tests/                tests for the install script, agents, skills, and hooks
+.github/workflows/    CI: shellcheck and all tests
 ```
 
 ## Role agents
@@ -87,12 +94,28 @@ Run these as slash commands in Claude Code. Each one is sized to the task.
 If Codex is unavailable it falls back to the Claude reviewer and records that the cross-tool
 merge gate was not met. Review notes go to `.agentic/reviews/`, which projects should gitignore.
 
+## Guardrails
+
+Hooks are deterministic: unlike instructions, they run every time. They need `python3`.
+
+| Hook | When | What it does |
+| --- | --- | --- |
+| `protect_secrets.py` | Before Read, Edit, Write, Grep, Glob, Bash | Blocks `.env` files (not `.env.example`), private keys, and credentials or secrets files |
+| `guard_commands.py` | Before Bash | Denies force pushes and pushes to `main`/`master`; asks you before any command that adds a dependency |
+| `role_limits.py` | Before Edit and Write | Keeps the researcher, reviewer, and auditor read-only, the planner in `docs/`, and the test writer in test files |
+| `format_on_edit.py` | After Edit and Write | Formats the file with the project's own Ruff or Prettier, if it has one |
+| `check_before_stop.py` | When Claude is about to finish | Runs the project's `scripts/check.sh` if it has one and files changed; on failure Claude keeps working |
+
+A broken hook never stops your work: on unexpected input every hook lets the call through.
+Codex has no hooks; it relies on its sandbox and the same rules in `AGENTS.md`.
+
 ## Tests
 
 ```bash
 ./tests/install_test.sh
 python3 tests/agents_test.py   # Python 3.11+
 python3 tests/skills_test.py
+python3 tests/hooks_test.py
 ```
 
 The install test runs against a throwaway copy of the kit and a fake home folder, so it never
