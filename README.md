@@ -51,6 +51,7 @@ global/codex/         Codex custom agents (coming in later milestones)
 docs/PLAN.md          goals, design, rules of engagement, milestones
 docs/decisions-log.md dated decisions and who made them
 tests/                tests for the install script
+.github/workflows/    CI: shellcheck and the install test
 ```
 
 ## Tests
@@ -60,4 +61,4 @@ tests/                tests for the install script
 ```
 
 The test runs against a throwaway copy of the kit and a fake home folder, so it never touches
-your real config.
+your real config. CI runs it, plus `shellcheck`, on every pull request.

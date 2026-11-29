@@ -32,8 +32,8 @@ role definitions, skills, permission rules, and hook scripts.
 
 - A headless orchestrator script that drives `claude -p` or `codex exec` (Ricky, 2026-11-28).
 - LangChain / LangGraph or any framework that needs API keys.
-- GitHub Actions for the kit itself. Projects may opt in to a deterministic CI workflow during
-  `/bootstrap`; nothing that calls a paid model API runs in CI.
+- CI that calls a paid model API. GitHub Actions run only free, deterministic checks: the kit's
+  own shellcheck and install test, and the optional project CI that `/bootstrap` can add.
 - Agent teams or parallel writers on one branch.
 
 ## 2. Design
