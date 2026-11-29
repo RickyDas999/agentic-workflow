@@ -21,3 +21,5 @@ jobs:
         run: ./tests/install_test.sh
       - name: Agent file checks
         run: python3 tests/agents_test.py
+      - name: Skill checks
+        run: python3 tests/skills_test.py
