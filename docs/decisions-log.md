@@ -18,4 +18,4 @@ Running record of decisions for this kit. Newest last.
 | 2026-11-28 | M2: Shared role text is duplicated between Claude and Codex files rather than generated, and a test keeps them identical. No build step. | Claude; confirmed by Ricky |
 | 2026-11-28 | Model per role is provisional: the M6 pilot tests each role on smaller models to find the cheapest one that does the job. | Ricky |
 | 2026-11-28 | Autonomy levels per project (`developer-commits`, `agent-commits`) confirmed, plus a third, `agent-merges`: agents may merge their own PRs once they are fully reviewed, tested across agents, and free of security findings. | Ricky |
-| 2026-11-28 | `agent-merges` gates: CI green, clean test-writer edge pass, cross-tool reviewer PASS, auditor PASS, no dependency/migration/auth/rules changes, inside the milestone. Default level when unset is `agent-commits`. | Claude (to confirm) |
+| 2026-11-28 | `agent-merges` gates: CI green, clean test-writer edge pass, cross-tool reviewer PASS, auditor PASS, no dependency/migration/auth/rules changes, inside the milestone. Default level when unset is `agent-commits`. | Claude; confirmed by Ricky (for now) |
