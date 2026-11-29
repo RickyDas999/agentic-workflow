@@ -115,3 +115,6 @@ project docs, PR template, Ruff/pytest/Pyright and ESLint/Prettier/Vitest config
 
 ### M6: Pilot
 Run the kit on a small real project, record where agents stumble, and fold fixes back in.
+Also find the cheapest model that does each role's job: run each role on the same pilot tasks
+with Haiku, Sonnet, and the main session's model, compare the results against the role's output
+format and acceptance criteria, and set each role's `model` to the smallest one that passes.

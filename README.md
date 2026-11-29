@@ -35,9 +35,9 @@ To remove the kit and restore your previous files:
 | --- | --- | --- |
 | `global/RULES.md` | `~/.claude/CLAUDE.md` | Claude Code, in every project |
 | `global/RULES.md` | `~/.codex/AGENTS.md` | Codex, in every project |
-| `global/claude/agents/*` | `~/.claude/agents/` | Claude Code subagents (Milestone 2) |
+| `global/claude/agents/*` | `~/.claude/agents/` | Claude Code subagents |
 | `global/claude/skills/*` | `~/.claude/skills/` | Claude Code skills (Milestones 3 and 5) |
-| `global/codex/agents/*` | `~/.codex/agents/` | Codex custom agents (Milestone 2) |
+| `global/codex/agents/*` | `~/.codex/agents/` | Codex custom agents |
 
 Agents and skills are linked one at a time, so ones you add yourself are left alone.
 
@@ -46,19 +46,39 @@ Agents and skills are linked one at a time, so ones you add yourself are left al
 ```
 install.sh            links the kit into ~/.claude and ~/.codex
 global/RULES.md       working rules shared by Claude Code and Codex
-global/claude/        Claude Code agents and skills (coming in later milestones)
-global/codex/         Codex custom agents (coming in later milestones)
+global/claude/agents/ Claude Code subagents, one per role
+global/claude/skills/ Claude Code skills (coming in later milestones)
+global/codex/agents/  Codex custom agents (reviewer, auditor)
 docs/PLAN.md          goals, design, rules of engagement, milestones
 docs/decisions-log.md dated decisions and who made them
-tests/                tests for the install script
-.github/workflows/    CI: shellcheck and the install test
+tests/                tests for the install script and agent files
+.github/workflows/    CI: shellcheck, install test, agent checks
 ```
+
+## Role agents
+
+| Role | Claude Code | Codex | Can edit | Model |
+| --- | --- | --- | --- | --- |
+| Researcher | `researcher` | | No | Haiku |
+| Planner | `planner` | | Docs only | Sonnet |
+| Test writer | `test-writer` | | Test files only | Sonnet |
+| Implementer | `implementer` | | Yes, the only code writer | Same as the main session |
+| Reviewer | `reviewer` | `reviewer` | No | Sonnet / Codex default |
+| Auditor | `auditor` | `auditor` | No | Sonnet / Codex default |
+
+The orchestrator is your main session; the pipelines that tell it how to use these roles come in
+Milestone 3. "Docs only" and "test files only" are enforced by each agent's instructions today
+and by hooks in Milestone 4.
+
+The Codex reviewer and auditor carry exactly the same instructions as their Claude versions, so
+either tool can review. Edit both files together; `tests/agents_test.py` fails if they differ.
 
 ## Tests
 
 ```bash
 ./tests/install_test.sh
+python3 tests/agents_test.py   # Python 3.11+
 ```
 
-The test runs against a throwaway copy of the kit and a fake home folder, so it never touches
-your real config. CI runs it, plus `shellcheck`, on every pull request.
+The install test runs against a throwaway copy of the kit and a fake home folder, so it never
+touches your real config. CI runs both tests, plus `shellcheck`, on every pull request.

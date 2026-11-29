@@ -19,3 +19,5 @@ jobs:
         run: shellcheck install.sh tests/*.sh
       - name: Install script tests
         run: ./tests/install_test.sh
+      - name: Agent file checks
+        run: python3 tests/agents_test.py

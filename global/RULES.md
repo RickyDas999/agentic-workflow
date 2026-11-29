@@ -29,10 +29,26 @@ small refactors don't need to be escalated.
 
 ## Git
 
-- Follow the project's autonomy level in `AGENTS.md`:
-  - **agent-commits**: work on a branch, commit, push the branch, open a PR.
+- Follow the project's autonomy level in `AGENTS.md`. If none is set, use **agent-commits**.
   - **developer-commits**: never commit or push. Ricky commits by hand.
-- Never merge, never push to `main`, never force-push, never enable auto-merge.
+  - **agent-commits**: work on a branch, commit, push the branch, open a PR. Ricky merges.
+  - **agent-merges**: as agent-commits, and you may merge your own PR once every merge gate
+    below passes. If any gate fails or is unclear, leave the PR for Ricky.
+- Never push to `main`, never force-push, never bypass branch protection. Merge only under
+  agent-merges.
+
+### Merge gates (agent-merges only)
+
+All must hold on the PR's latest commit, and the PR description records each result:
+
+1. CI is green.
+2. The test writer's edge-case pass found no failing behavior.
+3. The reviewer returned `Status: PASS`, or only LOW findings that are fixed. The review comes
+   from the other tool (Codex reviews Claude's work, and the reverse).
+4. The auditor returned `Status: PASS`.
+5. The PR adds no dependency, migration, auth or secret handling, or change to `AGENTS.md`,
+   CI, or agent rules. Those always wait for Ricky.
+6. The PR stays inside its approved milestone.
 - One milestone = one branch = one PR. Branch name `m<N>-<short-name>` unless the project says
   otherwise.
 - One commit per unit of work, with a conventional prefix: `feat:`, `fix:`, `test:`, `docs:`,
