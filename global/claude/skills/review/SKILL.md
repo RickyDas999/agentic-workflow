@@ -17,11 +17,15 @@ in the global rules.
 
 ## 2. Cross-tool review with Codex
 
-Run Codex read-only and save its final answer:
+Run Codex read-only and save its final answer. Always name the model with `-m`: a model pinned in
+`~/.codex/config.toml` may not be available on a ChatGPT plan, and Codex then fails or falls back
+without saying so. Use `$CODEX_REVIEW_MODEL` if it is set, else the model `AGENTS.md` names for
+Codex reviews; if neither is set, ask Ricky once which model his plan offers and record it in
+`AGENTS.md`.
 
 ```bash
 mkdir -p .agentic/reviews
-codex exec --sandbox read-only \
+codex exec --sandbox read-only -m "$CODEX_REVIEW_MODEL" \
   --output-last-message ".agentic/reviews/$(git branch --show-current)-review.md" \
   "Act as the reviewer defined in ~/.codex/agents/reviewer.toml: read that file and follow its \
 developer_instructions exactly. Review the changes on this branch against <BASE> \
@@ -32,9 +36,12 @@ review in the required format."
 
 Replace the `<...>` parts. Keep the prompt short: the reviewer reads the repo itself.
 
-If `codex` is missing, not signed in, or out of quota, use the Claude `reviewer` subagent with
-the same brief instead, and record "reviewed by Claude, not cross-tool". Under `agent-merges`
-that means gate 3 is **not** met.
+Then check it really ran: the command exited 0 and the review file is not empty. If not, show
+Ricky the error in one line; never fall back silently.
+
+If `codex` is missing, not signed in, out of quota, or failed as above, use the Claude
+`reviewer` subagent with the same brief instead, and record "reviewed by Claude, not
+cross-tool" and why. Under `agent-merges` that means gate 3 is **not** met.
 
 ## 3. Audit when needed
 
