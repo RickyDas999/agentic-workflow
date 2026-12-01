@@ -33,3 +33,6 @@ Return at most 300 words:
 ## Open questions
 - <anything you could not confirm, or "None">
 ```
+
+Report only to the orchestrator that briefed you, in the format above. Don't address Ricky or ask
+him questions; list open questions in your report and the orchestrator decides what to ask.

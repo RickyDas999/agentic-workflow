@@ -80,6 +80,17 @@ class ProtectSecretsTest(unittest.TestCase):
         self.assert_blocked({"command": "cat backend/.env | head"})
         self.assert_blocked({"command": "echo KEY=1 >.env"})
 
+    def test_allows_env_example_inside_code(self):
+        """Code that names .env.example next to punctuation is not a secret (pilot false positive)."""
+        command = "python3 -c \"print({'a': '.env.example'}.get(rel, None))\""
+        self.assert_blocked({"command": command}, blocked=False)
+        self.assert_blocked({"command": "cat .env.example}.get(rel,"}, blocked=False)
+
+    def test_still_blocks_env_next_to_punctuation(self):
+        """Punctuation around a real .env file does not hide it."""
+        for command in ["cat .env;", "echo $(cat .env)", "cat '.env.local'"]:
+            self.assert_blocked({"command": command})
+
     def test_allows_ordinary_commands(self):
         """Commands that merely mention env are allowed."""
         self.assert_blocked({"command": "pytest -k env"}, blocked=False)

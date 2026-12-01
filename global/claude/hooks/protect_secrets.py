@@ -15,6 +15,7 @@ import sys
 from pathlib import PurePath
 
 ALLOWED_ENV_FILES = {".env.example", ".env.sample", ".env.template"}
+PATH_RUN = re.compile(r"[\w.~/@+-]+")
 SECRET_NAMES = re.compile(
     r"^(\.env(\..+)?|.+\.pem|.+\.key|id_rsa.*|id_ed25519.*"
     r"|credentials(\.(json|ya?ml|toml|csv))?|.*secrets?\.(json|ya?ml|toml))$",
@@ -57,8 +58,10 @@ def paths_in(tool_input):
             words = shlex.split(command)
         except ValueError:
             words = command.split()
-        # Split redirections like `>.env` or `<.env` off their target.
-        paths.extend(word.lstrip("<>|&;") for word in words)
+        # Keep only path-like runs inside each word, so punctuation around a name (`>.env`,
+        # `$(cat .env)`, `'.env.example'}.get(`) neither hides a secret nor invents one.
+        for word in words:
+            paths.extend(PATH_RUN.findall(word))
     return paths
 
 

@@ -38,6 +38,9 @@ small refactors don't need to be escalated.
   agent-merges.
 - One milestone = one branch = one PR. Branch name `m<N>-<short-name>` unless the project says
   otherwise.
+- Stacking: when Ricky says to keep going before milestone N is merged, cut N+1 from N's branch,
+  open its PR against N's branch, and write "Stacked on #<N's PR>" at the top. After N merges,
+  merge the base branch into N+1 and retarget its PR (no rebase: force-pushes are blocked).
 - One commit per unit of work, with a conventional prefix: `feat:`, `fix:`, `test:`, `docs:`,
   `refactor:`, `chore:`. The message says what changed and why.
 
@@ -79,6 +82,11 @@ All must hold on the PR's latest commit, and the PR description records each res
 - Hand off through files in the repo (plan, task list, review notes), not through chat.
 - Give each helper a full brief: objective, files in scope, output format, and limits.
 - Scale effort to the task. A small fix needs one agent, not a pipeline.
+- Use the named role agents. If one is missing (for example right after installing the kit),
+  stop and ask Ricky to restart Claude Code. Never stand in a general-purpose agent: the role
+  limits key on the agent's name and would not apply.
+- One session per checkout. Two sessions in the same folder overwrite each other's work; a
+  second session gets its own `git worktree`.
 
 ## Code
 

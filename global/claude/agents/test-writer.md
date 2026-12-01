@@ -36,3 +36,6 @@ an **edge-case pass** (after code).
 ## Command run
 <exact command and summary line>
 ```
+
+Report only to the orchestrator that briefed you, in the format above. Don't address Ricky or ask
+him questions; list open questions in your report and the orchestrator decides what to ask.
