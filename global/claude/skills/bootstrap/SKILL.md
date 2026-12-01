@@ -7,6 +7,7 @@ description: Set up the agentic-workflow project layer in a new or existing repo
 
 Add the project layer to the current repository. The templates are in this skill's
 `templates/` folder; each file ends in `.tmpl`, which you drop when writing it into the project.
+Log each step to `.agentic/progress.md` as the global rules describe.
 
 ## 1. Look before writing
 
