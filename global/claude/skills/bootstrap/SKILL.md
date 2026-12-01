@@ -13,6 +13,11 @@ Log each step to `.agentic/progress.md` as the global rules describe.
 
 - Confirm you are at the repository root and on a branch named `m0-bootstrap` (create it from
   the default branch if needed). Never work on `main`.
+- A brand-new repo may have no commits, or none on `origin`, so a PR has nothing to target. Check
+  with `git ls-remote --heads origin`. If the default branch is missing, ask Ricky to push the
+  first commit himself (`git push -u origin main`; the guard hook stops agents pushing to `main`),
+  or next time to create the repo with `gh repo create <name> --private --clone --add-readme`.
+  Work on `m0-bootstrap` locally while you wait.
 - List which target files already exist (table in step 4). **Never overwrite an existing file.**
   For each one that exists, read it and plan to merge the missing parts in; show Ricky the
   merge before writing it.
