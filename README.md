@@ -120,6 +120,9 @@ In any repo, new or existing, open Claude Code and run `/bootstrap`. It:
 
 Scaffolding the app itself is the next slice, done with `/feature` after that PR merges.
 
+Tip: run Claude Code in your IDE's terminal, inside the repo, so every change shows up in the
+IDE's Source Control panel as it happens.
+
 ## Guardrails
 
 Hooks are deterministic: unlike instructions, they run every time. They need `python3`.
