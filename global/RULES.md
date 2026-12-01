@@ -87,6 +87,18 @@ All must hold on the PR's latest commit, and the PR description records each res
 - Ricky must be able to explain every line. When you use an unfamiliar construct, say in one
   or two sentences what it does and why it is used here.
 
+## Progress log
+
+While running `/bootstrap`, `/feature`, or `/milestone`, append one line to `.agentic/progress.md`
+at the start and end of each step, so Ricky can follow along in his IDE:
+
+```
+2026-12-01 14:05 | feature: login form | 3. Implement | implementer | src/auth.py, tests/test_auth.py | done, 4 tests pass
+```
+
+Fields: local time, skill and slice, step, agent (or `orchestrator`), files touched, result.
+Create the file if it is missing. Never commit it; `.agentic/` is gitignored.
+
 ## Reporting
 
 When a slice is done, report only:
