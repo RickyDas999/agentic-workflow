@@ -79,6 +79,11 @@ All must hold on the PR's latest commit, and the PR description records each res
 - Hand off through files in the repo (plan, task list, review notes), not through chat.
 - Give each helper a full brief: objective, files in scope, output format, and limits.
 - Scale effort to the task. A small fix needs one agent, not a pipeline.
+- Use the named role agents. If one is missing (for example right after installing the kit),
+  stop and ask Ricky to restart Claude Code. Never stand in a general-purpose agent: the role
+  limits key on the agent's name and would not apply.
+- One session per checkout. Two sessions in the same folder overwrite each other's work; a
+  second session gets its own `git worktree`.
 
 ## Code
 
