@@ -20,7 +20,7 @@ in the global rules.
 Run Codex read-only and save its final answer. Always name the model with `-m`: a model pinned in
 `~/.codex/config.toml` may not be available on a ChatGPT plan, and Codex then fails or falls back
 without saying so. Use `$CODEX_REVIEW_MODEL`, which the kit's install steps have Ricky set in his
-shell profile. If it is empty, ask Ricky once which model his plan offers (`/model` in `codex`).
+shell profile. If it is empty, ask Ricky once which model his plan offers (type /model inside `codex`).
 
 ```bash
 mkdir -p .agentic/reviews
