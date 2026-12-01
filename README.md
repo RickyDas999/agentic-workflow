@@ -12,12 +12,27 @@ in [`docs/decisions-log.md`](docs/decisions-log.md).
 Requirements: git, bash, [Claude Code](https://code.claude.com), and
 [Codex CLI](https://github.com/openai/codex), each signed in with your plan.
 
+Clone it anywhere; a path with spaces is fine. These steps use `~/Personal Projects`:
+
 ```bash
-git clone https://github.com/RickyDas999/agentic-workflow ~/agentic-workflow
-cd ~/agentic-workflow
+cd ~/"Personal Projects"
+git clone https://github.com/RickyDas999/agentic-workflow
+cd agentic-workflow
 ./install.sh --dry-run   # see what would change
 ./install.sh             # link the kit into ~/.claude and ~/.codex
 ```
+
+Then finish setup:
+
+1. **Restart Claude Code** (quit every open session). Agents, skills, and hooks load at startup;
+   until you restart, the role agents are missing and their limits don't apply.
+2. **Pick the Codex model for reviews.** Run `codex`, type `/model`, and note a model your plan
+   offers. Add `export CODEX_REVIEW_MODEL=<that model>` to your shell profile (`~/.zshrc`), then
+   open a new terminal.
+3. **Smoke-test Codex:** `codex exec -m "$CODEX_REVIEW_MODEL" "say OK"` should print OK. If it
+   errors, `/review` can't do the cross-tool review.
+4. In Claude Code, `/agents` should list the six roles, and typing `/` should show `/bootstrap`,
+   `/feature`, `/bugfix`, `/milestone`, and `/review`.
 
 The script links files instead of copying them, so `git pull` in this repo updates every project
 at once. Any file it would replace is first moved to `<name>.bak.<timestamp>`. Running it again
