@@ -8,6 +8,8 @@ description: Build one approved slice test-first using the role agents (test wri
 One slice = one behavior = one commit. You are the orchestrator: you brief the role agents,
 check each handoff, and never let two agents write code at once.
 
+Log each step to `.agentic/progress.md` as the global rules describe.
+
 ## 0. Size it
 
 - Fits in one sentence and touches one or two files? Do it yourself, test first, then `/review`.

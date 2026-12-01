@@ -7,6 +7,9 @@ description: Run a whole milestone, from plan and approval through test-first sl
 
 One milestone = one branch = one PR. This is the RoomFit loop, using the role agents.
 
+Log each step to `.agentic/progress.md` as the global rules describe. Slices run through
+`/feature` log their own steps.
+
 ## 1. Branch
 
 Cut `m<N>-<short-name>` from the latest base branch. Don't start milestone N+1 until N is
