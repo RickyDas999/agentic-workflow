@@ -91,6 +91,9 @@ Run these as slash commands in Claude Code. Each one is sized to the task.
 | `/milestone` | A whole milestone | Planner, your approval, `/feature` per slice, milestone review, PR, gated merge |
 | `/review` | Any branch before it ships | Codex reviewer (cross-tool), auditor when the change needs it |
 
+Each pipeline appends a line per step to `.agentic/progress.md` (time, step, agent, files,
+result), so you can follow along in your IDE. Keep it open in a side pane.
+
 `/review` calls `codex exec --sandbox read-only`, so Codex can read the repo but not change it.
 If Codex is unavailable it falls back to the Claude reviewer and records that the cross-tool
 merge gate was not met. Review notes go to `.agentic/reviews/`, which projects should gitignore.
