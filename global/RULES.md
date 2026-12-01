@@ -38,6 +38,9 @@ small refactors don't need to be escalated.
   agent-merges.
 - One milestone = one branch = one PR. Branch name `m<N>-<short-name>` unless the project says
   otherwise.
+- Stacking: when Ricky says to keep going before milestone N is merged, cut N+1 from N's branch,
+  open its PR against N's branch, and write "Stacked on #<N's PR>" at the top. After N merges,
+  merge the base branch into N+1 and retarget its PR (no rebase: force-pushes are blocked).
 - One commit per unit of work, with a conventional prefix: `feat:`, `fix:`, `test:`, `docs:`,
   `refactor:`, `chore:`. The message says what changed and why.
 
