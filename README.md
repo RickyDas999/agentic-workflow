@@ -131,7 +131,7 @@ In any repo, new or existing, open Claude Code and run `/bootstrap`. It:
 | `docs/ARCHITECTURE.md` | Stack, layout, external boundaries, durable decisions |
 | `docs/current-milestone.md` | What is built now and the active milestone's slices |
 | `docs/decisions-log.md` | Dated decisions and who made them |
-| `scripts/check.sh` | Every check (Ruff, Pyright, pytest, ESLint, tsc, Vitest); run by the Stop hook and CI |
+| `scripts/check.sh` | Every check (Ruff, Pyright, pytest, the frontend linter, tsc, Vitest); run by the Stop hook and CI |
 | `.github/pull_request_template.md` | Requirement, invariants, verification, review, merge gates, AI use, human checks |
 | `.github/workflows/ci.yml` | Optional; free, runs `scripts/check.sh` |
 | `.gitignore`, `.env.example` | Keep secrets and `.agentic/` out of git |

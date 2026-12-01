@@ -35,7 +35,8 @@ Ask these in one message, prefilled with what you detected, so he can answer in 
 4. Constraints: deadlines, budget, hosting, data or privacy limits.
 5. Definition of done for a milestone.
 6. Stack and layout. Default: Python with uv, FastAPI, Ruff, pytest, Pyright in `backend/`;
-   React with Vite, TypeScript, Vitest, ESLint, Prettier in `frontend/`.
+   React with Vite, TypeScript, Vitest, and whatever linter the current Vite template sets up, in
+   `frontend/`.
 7. Autonomy level: `developer-commits`, `agent-commits` (default), or `agent-merges`.
 8. Add the CI workflow? (Recommended: yes. It is free and runs `scripts/check.sh`.)
 
@@ -100,5 +101,11 @@ Existing projects with their own docs (like a `docs/HANDOFF.md`): link them from
 
 ## Not part of /bootstrap
 
-Scaffolding the app itself (`uv init`, `npm create vite@latest`) is the next slice of M0, done
-with `/feature` once this PR is merged. New dependencies prompt Ricky through the guardrail hook.
+Scaffolding the app itself is the next slice of M0, done with `/feature` once this PR is merged.
+New dependencies prompt Ricky through the guardrail hook. Use the generators' current defaults and
+then make `AGENTS.md` and `docs/ARCHITECTURE.md` match what they produced, because templates
+move. As of the pilot (December 2026):
+
+- `uv init --app` creates a `src/` layout. Keep it or use `app/`, and write down which.
+- `npm create vite@latest -- --template react-ts` sets up oxlint (not ESLint or Prettier),
+  TypeScript 7, and Vite 8. `scripts/check.sh` calls `npm run lint`, so any linter works.
