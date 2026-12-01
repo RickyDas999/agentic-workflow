@@ -48,6 +48,15 @@ for skill_dir in skill_dirs:
     for command in sorted(set(COMMAND_MENTION.findall(text)) - skill_names):
         failures.append(f"{skill_dir.name}/SKILL.md: mentions unknown skill '/{command}'")
 
+for name in ("bootstrap", "feature", "milestone"):
+    skill_file = SKILLS / name / "SKILL.md"
+    if skill_file.exists() and ".agentic/progress.md" not in skill_file.read_text():
+        failures.append(f"{name}/SKILL.md: must log steps to .agentic/progress.md")
+
+rules = ROOT / "global" / "RULES.md"
+if "## Progress log" not in rules.read_text():
+    failures.append("RULES.md: the Progress log section is missing")
+
 for message in failures:
     print(f"FAIL  {message}")
 if failures:
