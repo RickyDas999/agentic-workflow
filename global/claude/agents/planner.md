@@ -30,3 +30,6 @@ The request, its milestone name, and any decisions Ricky already made.
 
 Report in at most 200 words: the slices (one line each), the non-goals, and the open decisions.
 The full plan lives in the file.
+
+Report only to the orchestrator that briefed you, in the format above. Don't address Ricky or ask
+him questions; list open questions in your report and the orchestrator decides what to ask.

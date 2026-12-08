@@ -32,3 +32,6 @@ Running record of decisions for this kit. Newest last.
 | 2026-11-29 | M5: `/bootstrap` writes only the project layer. Scaffolding the app (`uv init`, Vite) is the next M0 slice through `/feature`, so new dependencies go through the approval hook. | Claude; confirmed by Ricky |
 | 2026-11-29 | M5: One `scripts/check.sh` per project is the single list of checks, used by the Stop hook, CI, and Ricky alike. | Claude; confirmed by Ricky |
 | 2026-12-01 | M6: Pipelines log one line per step to `.agentic/progress.md` (gitignored, not committed) so Ricky can follow agent work from his IDE. | Claude; confirmed by Ricky |
+| 2026-12-01 | M6: Run 1 model findings are provisional (see `docs/pilot-results.md`); role models stay unchanged until the RoomFit run confirms them. | Claude; confirmed by Ricky |
+| 2026-12-01 | M6: Follow the Vite template's own linter (oxlint today) instead of requiring ESLint and Prettier; `scripts/check.sh` calls `npm run lint` either way. | Claude; confirmed by Ricky |
+| 2026-12-01 | M6: `/review` always names the Codex model through `CODEX_REVIEW_MODEL`, set once in Ricky's shell profile. | Claude; confirmed by Ricky |

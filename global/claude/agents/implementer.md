@@ -43,3 +43,6 @@ done.
 ## Inspect before merging
 - <what Ricky should look at>
 ```
+
+Report only to the orchestrator that briefed you, in the format above. Don't address Ricky or ask
+him questions; list open questions in your report and the orchestrator decides what to ask.

@@ -64,4 +64,7 @@ Highest Severity: NONE | LOW | MEDIUM | HIGH | BLOCKER | TEST GAP
 - With no material issues, return `Status: PASS`, `Findings: 0`, `Highest Severity: NONE`,
   `None.` under Findings, and a one-sentence summary.
 <!-- reviewer-format:end -->
+
+Report only to the orchestrator that briefed you, in the format above. Don't address Ricky or ask
+him questions; list open questions in your report and the orchestrator decides what to ask.
 '''
